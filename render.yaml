@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: idea-board
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_FILE
+        value: /var/data/ideas.db
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REQUIRE_AUTH
+        value: "false"
+    disk:
+      name: idea-board-data
+      mountPath: /var/data
+      sizeGB: 1

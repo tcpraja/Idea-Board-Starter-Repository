@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Idea Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Session 2 · Part 2.2</p>
+        <h1>Idea Board</h1>
+        <p class="subtitle">Capture sparks, shape the good ones, and keep momentum visible.</p>
+      </div>
+      <button class="primary-button" id="new-idea-button">+ New idea</button>
+    </header>
+
+    <section class="board-toolbar" aria-label="Board summary">
+      <div><strong id="idea-count">0</strong><span> ideas in motion</span></div>
+      <button class="text-button" id="clear-board-button" type="button">Clear board</button>
+    </section>
+
+    <section class="board" aria-label="Idea board">
+      <div class="column" data-status="backlog">
+        <div class="column-heading"><h2>Backlog</h2><span class="column-count">0</span></div>
+        <div class="idea-list" id="backlog-list"></div>
+      </div>
+      <div class="column" data-status="progress">
+        <div class="column-heading"><h2>In progress</h2><span class="column-count">0</span></div>
+        <div class="idea-list" id="progress-list"></div>
+      </div>
+      <div class="column" data-status="done">
+        <div class="column-heading"><h2>Done</h2><span class="column-count">0</span></div>
+        <div class="idea-list" id="done-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="idea-dialog">
+    <form id="idea-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">Make it tangible</p><h2 id="dialog-title">New idea</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close dialog">×</button></div>
+      <label for="idea-title">Title</label>
+      <input id="idea-title" name="title" required maxlength="80" placeholder="A clear, memorable name">
+      <label for="idea-description">Description</label>
+      <textarea id="idea-description" name="description" required maxlength="240" rows="4" placeholder="What makes this idea worth exploring?"></textarea>
+      <label for="idea-status">Status</label>
+      <select id="idea-status" name="status"><option value="backlog">Backlog</option><option value="progress">In progress</option><option value="done">Done</option></select>
+      <input type="hidden" id="idea-id" name="id">
+      <div class="dialog-actions"><button class="text-button" type="button" id="cancel-dialog">Cancel</button><button class="primary-button" type="submit">Save idea</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
